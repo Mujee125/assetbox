@@ -21,7 +21,7 @@ A story that is 90% done counts as 0.
 
 ## Sprint 1 (Dec 28 to Jan 3), planned 20 points
 
-**Start:** `npm audit` server __ / client __, `main` green: yes / no
+**Start:** `npm audit` server 0 / client 0, `main` green: yes
 
 **Day 1, Mon Dec 28**
 - Done:
