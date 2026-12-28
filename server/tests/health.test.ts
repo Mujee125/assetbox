@@ -1,10 +1,11 @@
 import request from "supertest";
-import { describe, it, expect } from "vitest";
-import { app } from "../src/app";
+import { describe, expect, it } from "vitest";
+import { createApp } from "../src/app";
+import { makeTestEnv } from "./helpers/testEnv";
 
 describe("health", () => {
   it("returns success", async () => {
-    const res = await request(app).get("/api/health");
+    const res = await request(createApp(makeTestEnv())).get("/api/health");
     expect(res.status).toBe(200);
     expect(res.body.success).toBe(true);
   });
