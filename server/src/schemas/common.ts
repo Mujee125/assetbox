@@ -39,13 +39,17 @@ function positiveIntString(max: number) {
     .pipe(z.number().max(max, `Must be at most ${max}.`));
 }
 
-// For routes like /assets/:id
-export const idParams = z.object({ id: positiveIntString(MAX_ID) });
+// For routes like /assets/:id. Strict: an unexpected URL parameter is a 400.
+export const idParams = z.strictObject({ id: positiveIntString(MAX_ID) });
 
-export const paginationSchema = z.object({
+// List routes build their query schema like this, so unknown keys stay a 400:
+//   z.strictObject({ ...paginationShape, status: ... })
+export const paginationShape = {
   page: positiveIntString(MAX_PAGE).default(1),
   pageSize: positiveIntString(MAX_PAGE_SIZE).default(DEFAULT_PAGE_SIZE),
-});
+};
+
+export const paginationSchema = z.strictObject(paginationShape);
 
 export type Pagination = z.infer<typeof paginationSchema>;
 
