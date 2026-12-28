@@ -1,6 +1,6 @@
 # AssetBox — Product Backlog
 
-**Product Owner:** Mentor. **Developer:** Mujahid (solo, Scrum adapted, 8 h/day).
+**Product Owner:** Mentor. **Developer:** (solo, Scrum adapted, 8 h/day).
 **Business timezone:** PKT (UTC+5, no DST). All dates are stored in UTC.
 **Roles:** `ADMIN`, `EMPLOYEE`. Responsive web app only.
 
