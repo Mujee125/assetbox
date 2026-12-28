@@ -82,7 +82,7 @@ describe("validateQuery", () => {
   it("uses defaults when the query is empty", async () => {
     const res = await request(makeApp()).get("/query");
     expect(res.status).toBe(200);
-    expect(res.body).toEqual({ page: 1, pageSize: 20 });
+    expect(res.body).toEqual({ page: 1, pageSize: 10 });
   });
 
   it("turns valid values into numbers", async () => {
@@ -92,7 +92,8 @@ describe("validateQuery", () => {
 
   it.each([
     "page=1&page=2",
-    "pageSize=101",
+    "pageSize=51",
+    "page=10001",
     "page=0",
     "page=abc",
     "page=-1",

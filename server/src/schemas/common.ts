@@ -2,8 +2,10 @@ import { z } from "zod";
 
 // Postgres "Int" columns stop at this number. Bigger ids would cause a database error.
 export const MAX_ID = 2147483647;
-export const MAX_PAGE_SIZE = 100;
-const MAX_PAGE = 100000;
+// Pagination limits from CLAUDE.md: page 1-10000, pageSize 1-50 (default 10).
+export const MAX_PAGE = 10000;
+export const MAX_PAGE_SIZE = 50;
+export const DEFAULT_PAGE_SIZE = 10;
 
 /**
  * Text field helper. It trims the value, checks the length, and rejects
@@ -42,7 +44,7 @@ export const idParams = z.object({ id: positiveIntString(MAX_ID) });
 
 export const paginationSchema = z.object({
   page: positiveIntString(MAX_PAGE).default(1),
-  pageSize: positiveIntString(MAX_PAGE_SIZE).default(20),
+  pageSize: positiveIntString(MAX_PAGE_SIZE).default(DEFAULT_PAGE_SIZE),
 });
 
 export type Pagination = z.infer<typeof paginationSchema>;
