@@ -30,6 +30,13 @@ A story that is 90% done counts as 0.
 - `npm audit` (server / client): 0 / 0
 - Slip list items used: none
 
+**Day 2, Tue Dec 29**
+- Done: TS1 finished and closed (4 points, PR 7, merge e84007c): Prisma schema, 2 migrations with raw SQL, idempotent seed, test database setup with guard, 14 database rule tests, ER diagram, database closed on shutdown. Checkpoint 1 met: 212 server tests, lint, typecheck, build green. migrate dev ran with the effect and deepmerge-ts overrides and showed no drift, so the overrides are proven.
+- Next: Day 3 on feat/us1-auth-api: auth API, authenticate / requirePasswordChanged / requireRole, route matrix test, login timing at BCRYPT_ROUNDS=12.
+- Blocked / risk: none blocked. Deviations: RESTRICT gave a Prisma error with no code (not P2003), so a second migration set all 8 foreign keys to NO ACTION; category seed uses find-then-create (uniqueness is a raw index). package.json#prisma deprecation warning accepted.
+- `npm audit` (server / client): 0 / 0
+- Slip list items used: none
+
 **Sprint 1 end**
 - Points done: __ of 20
 - Velocity: __
