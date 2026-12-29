@@ -37,6 +37,13 @@ A story that is 90% done counts as 0.
 - `npm audit` (server / client): 0 / 0
 - Slip list items used: none
 
+**Day 3, Wed Dec 30**
+- Done: US1 API half merged (PR 8, merge dc5e370): POST /auth/login, GET /auth/me, POST /auth/change-password, authenticate / requirePasswordChanged / requireRole, login and change-password limiters, route matrix test, request logger now logs the user id. Checkpoint 2 met: 407 server tests green. Login at BCRYPT_ROUNDS=12 takes 0.28 to 0.31 s, same for right password, wrong password and unknown email. US1 stays In Progress until the UI (Day 4).
+- Next: Day 4: auth UI on feat/us1-auth-ui (login page, bootstrap, token module, protected routes), then categories API on feat/us13-categories.
+- Blocked / risk: none blocked. Deviation: sprint-1.md said PATCH for change-password, backlog and CLAUDE.md say POST, so the doc was fixed (9faee84). Known limitation: an old token issued in the same second as a password change still passes.
+- `npm audit` (server / client): 0 / 0
+- Slip list items used: none
+
 **Sprint 1 end**
 - Points done: __ of 20
 - Velocity: __
