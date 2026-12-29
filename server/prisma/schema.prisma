@@ -74,7 +74,7 @@ model Asset {
   createdAt     DateTime       @default(now())
   updatedAt     DateTime       @updatedAt
 
-  category      Category       @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  category      Category       @relation(fields: [categoryId], references: [id], onDelete: NoAction)
   checkouts     Checkout[]
   conditionLogs ConditionLog[]
 
@@ -93,9 +93,9 @@ model Checkout {
   notes             String?   @db.VarChar(500)
   overdueNotifiedAt DateTime?
 
-  asset         Asset          @relation(fields: [assetId], references: [id], onDelete: Restrict)
-  user          User           @relation("Borrower", fields: [userId], references: [id], onDelete: Restrict)
-  processedBy   User           @relation("Processor", fields: [processedById], references: [id], onDelete: Restrict)
+  asset         Asset          @relation(fields: [assetId], references: [id], onDelete: NoAction)
+  user          User           @relation("Borrower", fields: [userId], references: [id], onDelete: NoAction)
+  processedBy   User           @relation("Processor", fields: [processedById], references: [id], onDelete: NoAction)
   conditionLogs ConditionLog[]
 
   @@index([assetId])
@@ -112,9 +112,9 @@ model ConditionLog {
   recordedById Int
   createdAt    DateTime       @default(now())
 
-  asset      Asset     @relation(fields: [assetId], references: [id], onDelete: Restrict)
-  checkout   Checkout? @relation(fields: [checkoutId], references: [id], onDelete: Restrict)
-  recordedBy User      @relation(fields: [recordedById], references: [id], onDelete: Restrict)
+  asset      Asset     @relation(fields: [assetId], references: [id], onDelete: NoAction)
+  checkout   Checkout? @relation(fields: [checkoutId], references: [id], onDelete: NoAction)
+  recordedBy User      @relation(fields: [recordedById], references: [id], onDelete: NoAction)
 
   @@index([assetId, createdAt])
 }
@@ -128,7 +128,7 @@ model Notification {
   checkoutId Int?
   createdAt  DateTime         @default(now())
 
-  user User @relation(fields: [userId], references: [id], onDelete: Restrict)
+  user User @relation(fields: [userId], references: [id], onDelete: NoAction)
 
   @@index([userId, isRead, createdAt])
 }
