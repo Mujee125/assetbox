@@ -80,7 +80,7 @@ Branch: `feat/ts1-database`.
 ### Day 3, Wed Dec 30: Auth API (US1 backend)
 Branch: `feat/us1-auth-api`.
 - [ ] `auth` module: schemas, service, controller, routes. Limiters created inside `createApp()` (R9).
-- [ ] Login (decision 3), `GET /auth/me`, `PATCH /auth/change-password` (decisions 1 and 4).
+- [ ] Login (decision 3), `GET /auth/me`, `POST /auth/change-password` (decisions 1 and 4).
 - [ ] `authenticate`, `requirePasswordChanged`, `requireRole` (decisions 5 and 6). Mount structure in `app.ts`.
 - [ ] Create `tests/routeMatrix.test.ts` (method, path, allowed roles) with the auth routes, health and a placeholder protected route; later stories add rows.
 - [ ] Auth tests (section 10), forged tokens signed directly with `jsonwebtoken`.
@@ -257,7 +257,7 @@ Never send stack traces, SQL or the connection host to a client.
 6. Valid login; wrong password; unknown email (identical body and status); inactive user (identical, and bcrypt still ran); email trimmed and case-insensitive; password over 72 bytes or empty gives the generic 401; extra body field 400; response never contains `passwordHash`.
 7. Token checks: no header, `Bearer` alone, double space, wrong scheme, malformed token, expired, wrong secret, `alg:none`, `sub` non-numeric, missing, `0`, `99999999999`: all 401 and never 500.
 8. Token issued before the password change (forge it with `iat` 60 s in the past) gives 401; the fresh token from change-password gives 200 (R5); deactivated user's token 401; demoted role loses admin access immediately; role comes from the DB, not the token.
-9. `mustChangePassword`: blocked (403 `PASSWORD_CHANGE_REQUIRED`) everywhere except `GET /auth/me` and `PATCH /auth/change-password`; after changing it works.
+9. `mustChangePassword`: blocked (403 `PASSWORD_CHANGE_REQUIRED`) everywhere except `GET /auth/me` and `POST /auth/change-password`; after changing it works.
 10. Change-password: wrong current password gives 400 with a field error (not 401); new equal to current 400; new under 8 bytes or over 72 bytes or containing NUL 400; success returns a token and clears `mustChangePassword`; the limiter blocks the 11th failure with 429.
 11. Login limiter: 10 failures then 429 `RATE_LIMITED`; **successful logins do not count** (12 successes in a row are fine); a different app instance has a fresh counter.
 12. Route matrix: every route in the file gives 401 without a token, 403 for the wrong role, and 403 `PASSWORD_CHANGE_REQUIRED` for a user who must change the password (except the two allowed routes).
