@@ -6,3 +6,129 @@ datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
 }
+
+enum Role {
+  ADMIN
+  EMPLOYEE
+}
+
+enum AssetStatus {
+  AVAILABLE
+  CHECKED_OUT
+  UNDER_REPAIR
+  RETIRED
+}
+
+enum AssetCondition {
+  GOOD
+  FAIR
+  DAMAGED
+  NEEDS_REPAIR
+}
+
+enum NotificationType {
+  OVERDUE
+  OVERDUE_SUMMARY
+  SYSTEM
+}
+
+model User {
+  id                 Int      @id @default(autoincrement())
+  name               String   @db.VarChar(100)
+  email              String   @unique @db.VarChar(254)
+  passwordHash       String   @db.VarChar(100)
+  role               Role     @default(EMPLOYEE)
+  department         String?  @db.VarChar(100)
+  isActive           Boolean  @default(true)
+  mustChangePassword Boolean  @default(false)
+  passwordChangedAt  DateTime @default(now())
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  borrowedCheckouts  Checkout[]     @relation("Borrower")
+  processedCheckouts Checkout[]     @relation("Processor")
+  conditionLogs      ConditionLog[]
+  notifications      Notification[]
+}
+
+model Category {
+  id        Int      @id @default(autoincrement())
+  name      String   @db.VarChar(100)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  assets Asset[]
+}
+
+model Asset {
+  id            Int            @id @default(autoincrement())
+  assetTag      String         @unique @db.VarChar(50)
+  name          String         @db.VarChar(200)
+  serialNumber  String?        @db.VarChar(100)
+  categoryId    Int
+  purchaseDate  DateTime?      @db.Date
+  purchasePrice Decimal?       @db.Decimal(10, 2)
+  status        AssetStatus    @default(AVAILABLE)
+  condition     AssetCondition @default(GOOD)
+  isDeleted     Boolean        @default(false)
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+
+  category      Category       @relation(fields: [categoryId], references: [id], onDelete: NoAction)
+  checkouts     Checkout[]
+  conditionLogs ConditionLog[]
+
+  @@index([categoryId])
+  @@index([isDeleted, status])
+}
+
+model Checkout {
+  id                Int       @id @default(autoincrement())
+  assetId           Int
+  userId            Int
+  processedById     Int
+  checkoutDate      DateTime  @default(now())
+  dueDate           DateTime
+  returnedDate      DateTime?
+  notes             String?   @db.VarChar(500)
+  overdueNotifiedAt DateTime?
+
+  asset         Asset          @relation(fields: [assetId], references: [id], onDelete: NoAction)
+  user          User           @relation("Borrower", fields: [userId], references: [id], onDelete: NoAction)
+  processedBy   User           @relation("Processor", fields: [processedById], references: [id], onDelete: NoAction)
+  conditionLogs ConditionLog[]
+
+  @@index([assetId])
+  @@index([userId])
+  @@index([returnedDate, dueDate])
+}
+
+model ConditionLog {
+  id           Int            @id @default(autoincrement())
+  assetId      Int
+  checkoutId   Int?
+  condition    AssetCondition
+  notes        String?        @db.VarChar(500)
+  recordedById Int
+  createdAt    DateTime       @default(now())
+
+  asset      Asset     @relation(fields: [assetId], references: [id], onDelete: NoAction)
+  checkout   Checkout? @relation(fields: [checkoutId], references: [id], onDelete: NoAction)
+  recordedBy User      @relation(fields: [recordedById], references: [id], onDelete: NoAction)
+
+  @@index([assetId, createdAt])
+}
+
+model Notification {
+  id         Int              @id @default(autoincrement())
+  userId     Int
+  type       NotificationType
+  message    String
+  isRead     Boolean          @default(false)
+  checkoutId Int?
+  createdAt  DateTime         @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: NoAction)
+
+  @@index([userId, isRead, createdAt])
+}

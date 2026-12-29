@@ -1,5 +1,6 @@
 import { createApp } from "./app";
 import { loadEnv } from "./config/env";
+import { prisma } from "./db/prisma";
 import { errorFields, logger } from "./utils/logger";
 import { createShutdown } from "./utils/shutdown";
 
@@ -33,13 +34,12 @@ const server = app.listen(env.PORT, (error?: Error) => {
 server.keepAliveTimeout = 65_000;
 server.headersTimeout = 66_000;
 
-// Resources to close after the HTTP server. Added later: the database (Day 2),
-// the cron job and the mail transport (Sprint 3).
+// Resources to close after the HTTP server, in order. The database is first.
+// Added later: the cron job and the mail transport (Sprint 3).
 const shutdown = createShutdown({
   server,
-  closers: [],
+  closers: [{ name: "database", close: () => prisma.$disconnect() }],
   exit: (code) => process.exit(code),
 });
-
 process.on("SIGTERM", () => void shutdown("SIGTERM"));
 process.on("SIGINT", () => void shutdown("SIGINT"));
