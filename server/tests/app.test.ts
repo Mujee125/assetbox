@@ -3,11 +3,12 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { createApp } from "../src/app";
 import { setLogSink } from "../src/utils/logger";
 import { makeTestEnv, TEST_CLIENT_URL } from "./helpers/testEnv";
+import { testAppOptions } from "./helpers/testApp";
 
 let app: ReturnType<typeof createApp>;
 
 beforeEach(() => {
-  app = createApp(makeTestEnv());
+  app = createApp(makeTestEnv(), testAppOptions());
 });
 
 afterEach(() => setLogSink(null));
@@ -128,7 +129,7 @@ describe("request logger", () => {
 
   it("logs method, path without the query, status and request id", async () => {
     const lines = captureLogs();
-    const loud = createApp(makeTestEnv(), { logRequests: true });
+    const loud = createApp(makeTestEnv(), testAppOptions({ logRequests: true }));
     const res = await request(loud).get("/api/nothing-here?token=SECRETQUERY");
     await wait(30);
     const all = lines.join("\n");
@@ -141,7 +142,7 @@ describe("request logger", () => {
 
   it("does not log the health check", async () => {
     const lines = captureLogs();
-    const loud = createApp(makeTestEnv(), { logRequests: true });
+    const loud = createApp(makeTestEnv(), testAppOptions({ logRequests: true }));
     await request(loud).get("/api/health");
     await wait(30);
     expect(lines.join("\n")).not.toContain("/api/health");
