@@ -16,6 +16,8 @@ const booleanString = z
   .transform((value) => value === "true");
 
 const port = z.coerce.number().int().min(1).max(65535);
+// One rule for the server and for scripts/create-admin.ts.
+export const bcryptRoundsSchema = z.coerce.number().int().min(10).max(14).default(12);
 
 const envSchema = z
   .object({
@@ -37,7 +39,7 @@ const envSchema = z
       .string()
       .regex(/^\d+[smhd]$/, "must look like 8h, 30m or 7d")
       .default("8h"),
-    BCRYPT_ROUNDS: z.coerce.number().int().min(10).max(14).default(12),
+    BCRYPT_ROUNDS: bcryptRoundsSchema,
 
     // Must be exactly an origin: no path and no trailing slash.
     CLIENT_URL: z
