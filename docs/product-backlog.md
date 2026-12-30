@@ -113,7 +113,7 @@ Module deadlines: Jan 3, Jan 10, Jan 17, Jan 24, 2027.
 - Middleware: `authenticate` (header exactly `Bearer <token>`, `jwt.verify` pinned to `algorithms: ["HS256"]`, strict `sub`, reloads the user selecting only `id, role, isActive, mustChangePassword, passwordChangedAt`, rejects inactive users and tokens issued before `passwordChangedAt`, database error → 503 not 401), `requirePasswordChanged` (`mustChangePassword` users only reach `/auth/*`, others get 403 `PASSWORD_CHANGE_REQUIRED`), `requireRole`.
 - JWT: HS256, `JWT_EXPIRES_IN=8h`, `iat` in seconds.
 - bcrypt async API only, rounds from `BCRYPT_ROUNDS`.
-- `npm run create-admin` is interactive (prompts for name, email, password with hidden input, `mustChangePassword=false`). Refuses a duplicate email. On a non-local database it prints only the hostname and database name and requires typing the hostname. (Built on Sprint 1 Day 7.)
+- `npm run create-admin` is interactive (prompts for name, email, password with hidden input, `mustChangePassword=true`). Refuses a duplicate email. On a non-local database it prints only the hostname and database name and requires typing the hostname. (Built on Sprint 1 Day 7.)
 
 **UI**
 - Login page with labels, `autocomplete` (`username`, `current-password`), field errors, generic error message, 429 message, disabled button while submitting.
