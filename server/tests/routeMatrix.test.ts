@@ -76,7 +76,7 @@ beforeEach(async () => {
 async function tokenForNewUser(role: Role, options: { mustChangePassword?: boolean; isActive?: boolean } = {}) {
   counter += 1;
   const user = await prisma.user.create({
-    data: { name: "Test User", email: `user${counter}@test.local`, passwordHash: "not-a-real-hash", role, ...options },
+    data: { name: "Test User", email: `user${counter}@test.local`, passwordHash: "not-a-real-hash", passwordChangedAt: new Date(Date.now() - 60_000), role, ...options },
   });
   return signToken({ userId: user.id, secret: env.JWT_SECRET, expiresIn: "8h", now: new Date() });
 }

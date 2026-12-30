@@ -34,7 +34,7 @@ beforeEach(async () => {
 async function createUser() {
   counter += 1;
   return prisma.user.create({
-    data: { name: "Test User", email: `user${counter}@test.local`, passwordHash },
+    data: { name: "Test User", email: `user${counter}@test.local`, passwordHash, passwordChangedAt: new Date(Date.now() - 60_000) },
   });
 }
 
