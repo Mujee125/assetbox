@@ -38,6 +38,7 @@ describe("request logger and the user id", () => {
         name: "Test User",
         email: "logger@test.local",
         passwordHash: await hashPassword(PASSWORD, TEST_BCRYPT_ROUNDS),
+        passwordChangedAt: new Date(Date.now() - 60_000),
       },
     });
     const app = createApp(makeTestEnv(), testAppOptions({ logRequests: true }));
