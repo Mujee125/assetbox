@@ -57,3 +57,14 @@ export function assertSafeSeedTarget(url: string, options: { allowRemote: boolea
   const { host } = parseTarget(url);
   if (!options.allowRemote) assertLocalHost(host);
 }
+
+/** What create-admin may show on screen: host and database name, never the URL. */
+export function describeTarget(url: string): { host: string; database: string; isLocal: boolean } {
+  const { host, database } = parseTarget(url);
+  return { host, database, isLocal: LOCAL_HOSTS.has(host) };
+}
+
+/** The typed answer must be exactly the (lowercase) host name. No trimming, no guessing. */
+export function isHostConfirmed(typed: string, host: string): boolean {
+  return host !== "" && typed === host;
+}
