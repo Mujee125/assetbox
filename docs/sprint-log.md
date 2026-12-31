@@ -44,6 +44,13 @@ A story that is 90% done counts as 0.
 - `npm audit` (server / client): 0 / 0
 - Slip list items used: none
 
+**Day 4, Thu Dec 31**
+- Done: US1 UI merged (PR 10): token module, Axios instance, AuthProvider with bootstrap, protected and role routes, multi-tab sync, login and change-password pages. Test flake fix merged (PR 9). create-admin script built early (PR 11, planned Day 7), so US1 is Done. US13 categories API and admin page merged (PR 12), no slip to Day 6. Sprint 1 stands at 12 of 20 points (TS1, US1, US13). On main: server 518 tests, client 83 tests, all green.
+- Next: Day 5: US2 asset API on feat/us2-assets-api (card is In Progress).
+- Blocked / risk: none blocked. Notes: the flaky tests were fixed by setting passwordChangedAt 60 s in the past in test files; the cause (database default vs Node clock) is a hypothesis, not measured, and why it only failed with the dev API running is unexplained. An unexplained local git pull fast-forward was recorded in PR 10. Day 7 is lighter because create-admin is done.
+- `npm audit` (server / client): 0 / 0
+- Slip list items used: none
+
 **Sprint 1 end**
 - Points done: __ of 20
 - Velocity: __
