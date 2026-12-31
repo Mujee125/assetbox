@@ -20,7 +20,7 @@ const ROLES: Role[] = ["ADMIN", "EMPLOYEE"];
 
 type Row = {
   name: string;
-  method: "get" | "post";
+  method: "get" | "post" | "put" | "delete";
   path: string;
   // "public": no login needed. Otherwise the roles that may call the route.
   access: "public" | Role[];
@@ -42,6 +42,10 @@ const ROWS: Row[] = [
     access: ["ADMIN", "EMPLOYEE"],
     mustChange: true,
   },
+  { name: "GET /api/categories", method: "get", path: "/api/categories", access: ["ADMIN", "EMPLOYEE"] },
+  { name: "POST /api/categories", method: "post", path: "/api/categories", access: ["ADMIN"] },
+  { name: "PUT /api/categories/1", method: "put", path: "/api/categories/1", access: ["ADMIN"] },
+  { name: "DELETE /api/categories/1", method: "delete", path: "/api/categories/1", access: ["ADMIN"] },
   // Placeholders: they prove the mount order that every non-auth router must use.
   { name: "GET /api/_placeholder/any", method: "get", path: "/api/_placeholder/any", access: ["ADMIN", "EMPLOYEE"] },
   { name: "GET /api/_placeholder/admin", method: "get", path: "/api/_placeholder/admin", access: ["ADMIN"] },
@@ -84,7 +88,7 @@ async function tokenForNewUser(role: Role, options: { mustChangePassword?: boole
 function call(row: Row, token?: string) {
   const req = request(app)[row.method](row.path);
   if (token) req.set("Authorization", `Bearer ${token}`);
-  return row.method === "post" ? req.send({}) : req;
+  return row.method === "post" || row.method === "put" ? req.send({}) : req;
 }
 
 function expectPassed(res: request.Response) {

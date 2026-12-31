@@ -10,7 +10,9 @@ import { createChangePasswordLimiter, createLoginLimiter } from "./middleware/ra
 import { requestId } from "./middleware/requestId";
 import { requestLogger } from "./middleware/requestLogger";
 import { createAuthRouter } from "./routes/auth";
+import { createCategoriesRouter } from "./routes/categories";
 import { createAuthService } from "./services/authService";
+import { createCategoryService } from "./services/categoryService";
 
 type AppOptions = {
   // A bcrypt hash of a random string. Login compares against it when the email
@@ -73,6 +75,7 @@ export function createApp(env: Env, options: AppOptions) {
       changePasswordLimiter: createChangePasswordLimiter(),
     }),
   );
+  app.use("/api/categories", createCategoriesRouter({ categoryService: createCategoryService(), authenticate }));
   app.use("/api", notFound);
   app.use(errorHandler);
   return app;
