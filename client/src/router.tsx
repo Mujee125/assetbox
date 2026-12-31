@@ -5,6 +5,7 @@ import { ProtectedRoute } from "./auth/ProtectedRoute";
 import { RoleRoute } from "./auth/RoleRoute";
 import { Layout } from "./components/Layout";
 import { ChangePasswordPage } from "./pages/ChangePasswordPage";
+import { CategoriesPage } from "./pages/CategoriesPage";
 import { DashboardPage } from "./pages/DashboardPage";
 import { LoginPage } from "./pages/LoginPage";
 import { LogoutPage } from "./pages/LogoutPage";
@@ -26,7 +27,10 @@ export const router = createBrowserRouter([
           { index: true, element: <LandingRedirect /> },
           {
             element: <RoleRoute role="ADMIN" />,
-            children: [{ path: "/dashboard", element: <DashboardPage /> }],
+            children: [
+              { path: "/dashboard", element: <DashboardPage /> },
+              { path: "/categories", element: <CategoriesPage /> },
+            ],
           },
           {
             element: <RoleRoute role="EMPLOYEE" />,

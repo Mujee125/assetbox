@@ -20,9 +20,14 @@ export function Layout() {
           <span className="text-lg font-bold text-blue-600">AssetBox</span>
           <nav aria-label="Main" className="flex flex-wrap gap-1">
             {user.role === "ADMIN" ? (
-              <NavLink to="/dashboard" className={navClass}>
-                Dashboard
-              </NavLink>
+              <>
+                <NavLink to="/dashboard" className={navClass}>
+                  Dashboard
+                </NavLink>
+                <NavLink to="/categories" className={navClass}>
+                  Categories
+                </NavLink>
+              </>
             ) : (
               <NavLink to="/my-checkouts" className={navClass}>
                 My checkouts
