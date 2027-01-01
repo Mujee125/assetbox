@@ -4,6 +4,9 @@ import { prisma } from "../db/prisma";
 import type { CreateAssetInput, UpdateAssetInput } from "../schemas/asset";
 import { AppError } from "../utils/appError";
 import { formatDateOnly, isFutureDateOnly } from "../utils/dates";
+import type { ListAssetsQuery } from "../schemas/assetList";
+import { toSkipTake } from "../schemas/common";
+import { escapeLike } from "../utils/escapeLike";
 
 const SERIAL_MESSAGE = "An asset with this serial number already exists.";
 const CATEGORY_GONE_MESSAGE = "The category was deleted while the asset was being saved. Please choose a category again.";
@@ -98,6 +101,35 @@ function assertNotFuture(date: Date | null | undefined, now: Date): void {
   if (date && isFutureDateOnly(date, now)) throw fieldError("purchaseDate", "Cannot be in the future.");
 }
 
+// The list shows less than the detail page: no purchase date and no price.
+// An employee list item uses employeeSelect, so it never reads the serial number.
+const adminListSelect = {
+  id: true,
+  assetTag: true,
+  name: true,
+  serialNumber: true,
+  status: true,
+  condition: true,
+  category: categorySelect,
+} as const satisfies Prisma.AssetSelect;
+
+type AdminListRow = Prisma.AssetGetPayload<{ select: typeof adminListSelect }>;
+
+function toAdminListItem(row: AdminListRow) {
+  return {
+    id: row.id,
+    assetTag: row.assetTag,
+    name: row.name,
+    serialNumber: row.serialNumber,
+    category: row.category,
+    status: row.status,
+    condition: row.condition,
+  };
+}
+
+// Stable order: two assets with the same name always keep the same order (id breaks the tie).
+const LIST_ORDER: Prisma.AssetOrderByWithRelationInput[] = [{ name: "asc" }, { id: "asc" }];
+
 export function createAssetService() {
   return {
     async create(input: CreateAssetInput, adminId: number, now: Date = new Date()) {
@@ -158,6 +190,42 @@ export function createAssetService() {
       });
       if (!row) throw new AppError("NOT_FOUND", "Asset not found.");
       return toEmployee(row);
+    },
+
+    // Admin: non-deleted assets of any status. Employee: non-deleted and not RETIRED.
+    // The role scope is its own entry of the AND list and the user's filters are separate entries,
+    // so a filter can never widen the scope (an employee filtering RETIRED gets an empty list).
+    async list(query: ListAssetsQuery, role: Role) {
+      const isAdmin = role === "ADMIN";
+      const and: Prisma.AssetWhereInput[] = [
+        isAdmin ? { isDeleted: false } : { isDeleted: false, status: { not: "RETIRED" } },
+      ];
+      if (query.status !== undefined) and.push({ status: query.status });
+      if (query.condition !== undefined) and.push({ condition: query.condition });
+      if (query.categoryId !== undefined) and.push({ categoryId: query.categoryId });
+      // q is already trimmed by the schema. Blank means no search.
+      const term = query.q ?? "";
+      if (term !== "") {
+        const match = { contains: escapeLike(term), mode: "insensitive" } as const;
+        const or: Prisma.AssetWhereInput[] = [{ name: match }, { assetTag: match }];
+        // Only the admin searches serial numbers.
+        if (isAdmin) or.push({ serialNumber: match });
+        and.push({ OR: or });
+      }
+      const where: Prisma.AssetWhereInput = { AND: and };
+      const { skip, take } = toSkipTake(query);
+      if (isAdmin) {
+        const [rows, total] = await Promise.all([
+          prisma.asset.findMany({ where, select: adminListSelect, orderBy: LIST_ORDER, skip, take }),
+          prisma.asset.count({ where }),
+        ]);
+        return { items: rows.map(toAdminListItem), total };
+      }
+      const [rows, total] = await Promise.all([
+        prisma.asset.findMany({ where, select: employeeSelect, orderBy: LIST_ORDER, skip, take }),
+        prisma.asset.count({ where }),
+      ]);
+      return { items: rows.map(toEmployee), total };
     },
 
     async update(id: number, input: UpdateAssetInput, now: Date = new Date()) {
