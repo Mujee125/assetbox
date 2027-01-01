@@ -51,6 +51,13 @@ A story that is 90% done counts as 0.
 - `npm audit` (server / client): 0 / 0
 - Slip list items used: none
 
+**Day 5, Fri Jan 1**
+- Done: US2 API half merged (PR 13, merge d1b9997): POST, GET /:id, PUT and DELETE /api/assets with tag AB-0001 made in the same transaction as the first ConditionLog, employee field set, conditional update and soft delete. 176 new asset tests, also green under TZ=UTC and TZ=America/Los_Angeles. Checkpoint 3 met: on main server 722 tests, client 83. US2 stays In Progress until the UI (Day 6).
+- Next: Day 6: asset UI on feat/us2-assets-ui, then GET /assets with search and filters on feat/us3-search.
+- Blocked / risk: none blocked. Sprint 2 dependency: checkout must change the status with a conditional write, or the checkout versus delete race stays open. Two 409 mappings (category deleted during save, delete "changed at the same time") are tested with spies, not real races. Undocumented decisions are listed in PR 13.
+- `npm audit` (server / client): 0 / 0
+- Slip list items used: none
+
 **Sprint 1 end**
 - Points done: __ of 20
 - Velocity: __
