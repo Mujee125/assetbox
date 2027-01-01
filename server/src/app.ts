@@ -11,8 +11,10 @@ import { requestId } from "./middleware/requestId";
 import { requestLogger } from "./middleware/requestLogger";
 import { createAuthRouter } from "./routes/auth";
 import { createCategoriesRouter } from "./routes/categories";
+import { createAssetsRouter } from "./routes/assets";
 import { createAuthService } from "./services/authService";
 import { createCategoryService } from "./services/categoryService";
+import { createAssetService } from "./services/assetService";
 
 type AppOptions = {
   // A bcrypt hash of a random string. Login compares against it when the email
@@ -76,6 +78,7 @@ export function createApp(env: Env, options: AppOptions) {
     }),
   );
   app.use("/api/categories", createCategoriesRouter({ categoryService: createCategoryService(), authenticate }));
+  app.use("/api/assets", createAssetsRouter({ assetService: createAssetService(), authenticate }));
   app.use("/api", notFound);
   app.use(errorHandler);
   return app;
