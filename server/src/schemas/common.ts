@@ -31,7 +31,7 @@ function hasBadControlChars(value: string, multiline: boolean): boolean {
 export const idSchema = z.number().int().min(1).max(MAX_ID);
 
 // A whole number written as text, like in a URL. No "0", no "-1", no "007", no "1e3".
-function positiveIntString(max: number) {
+export function positiveIntString(max: number) {
   return z
     .string()
     .regex(/^[1-9]\d{0,9}$/, "Must be a positive whole number.")

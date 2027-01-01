@@ -46,6 +46,7 @@ const ROWS: Row[] = [
   { name: "POST /api/categories", method: "post", path: "/api/categories", access: ["ADMIN"] },
   { name: "PUT /api/categories/1", method: "put", path: "/api/categories/1", access: ["ADMIN"] },
   { name: "DELETE /api/categories/1", method: "delete", path: "/api/categories/1", access: ["ADMIN"] },
+  { name: "GET /api/assets", method: "get", path: "/api/assets", access: ["ADMIN", "EMPLOYEE"] },
   { name: "POST /api/assets", method: "post", path: "/api/assets", access: ["ADMIN"] },
   { name: "GET /api/assets/1", method: "get", path: "/api/assets/1", access: ["ADMIN", "EMPLOYEE"] },
   { name: "PUT /api/assets/1", method: "put", path: "/api/assets/1", access: ["ADMIN"] },
