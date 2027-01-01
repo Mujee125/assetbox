@@ -4,6 +4,9 @@ import { LandingRedirect } from "./auth/LandingRedirect";
 import { ProtectedRoute } from "./auth/ProtectedRoute";
 import { RoleRoute } from "./auth/RoleRoute";
 import { Layout } from "./components/Layout";
+import { AssetCreatePage } from "./pages/AssetCreatePage";
+import { AssetDetailPage } from "./pages/AssetDetailPage";
+import { AssetEditPage } from "./pages/AssetEditPage";
 import { ChangePasswordPage } from "./pages/ChangePasswordPage";
 import { CategoriesPage } from "./pages/CategoriesPage";
 import { DashboardPage } from "./pages/DashboardPage";
@@ -30,12 +33,16 @@ export const router = createBrowserRouter([
             children: [
               { path: "/dashboard", element: <DashboardPage /> },
               { path: "/categories", element: <CategoriesPage /> },
+              { path: "/assets/new", element: <AssetCreatePage /> },
+              { path: "/assets/:id/edit", element: <AssetEditPage /> },
             ],
           },
           {
             element: <RoleRoute role="EMPLOYEE" />,
             children: [{ path: "/my-checkouts", element: <MyCheckoutsPage /> }],
           },
+          // Both roles. The server decides what each role may see.
+          { path: "/assets/:id", element: <AssetDetailPage /> },
           { path: "*", element: <LandingRedirect /> },
         ],
       },
