@@ -58,6 +58,13 @@ A story that is 90% done counts as 0.
 - `npm audit` (server / client): 0 / 0
 - Slip list items used: none
 
+**Day 6, Sat Jan 2**
+- Done: US2 UI merged (PR 14, merge 1b09f8d, closed #4): asset create/edit form, detail page, delete dialog, condition log notes, role-based views. US3 API merged (PR 15, merge 22783e5): GET /api/assets with search, filters, pagination, role-scoped queries, 73 new tests. US3 UI merged (PR 16, merge b614f46, closed #5): AssetListPage with debounced search (300 ms), filters, pagination, keepPreviousData, responsive table/cards, 31 new tests. Manual UI checklist verified (12/12 passed), responsive pass at ~375 px passed. Sprint 1 stands at all 20 of 20 points Done (#1–#5 closed). On main: server 795 tests, client 211 tests, all green.
+- Next: Day 7: Hardening, full test suites under TZ=America/Los_Angeles and TZ=UTC, secret scan check, update docs/versions.md and README, Sprint 1 retro and velocity recording, Sprint 2 capacity decision and preparation.
+- Blocked / risk: none blocked. Notes: single unexplained 401 seen once during API probe on deleted asset detail (not reproduced); Vite client chunk size warning noted for code-splitting in Sprint 4; URL query parameter persistence deferred to US12 as planned.
+- `npm audit` (server / client): 0 / 0
+- Slip list items used: none
+
 **Sprint 1 end**
 - Points done: __ of 20
 - Velocity: __
