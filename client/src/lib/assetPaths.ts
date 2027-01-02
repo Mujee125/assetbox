@@ -1,6 +1,5 @@
-// Where "back to the list" goes. The asset list page arrives with US3 (step 3);
-// until then the admin lands on the dashboard. Step 3 changes only this line to "/assets".
-export const ASSET_LIST_PATH = "/dashboard";
+// Path to the asset list. Used by back links, Cancel buttons, and post-delete redirect.
+export const ASSET_LIST_PATH = "/assets";
 
 export function assetDetailPath(id: number): string {
   return `/assets/${id}`;
