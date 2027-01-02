@@ -11,6 +11,7 @@ function navClass({ isActive }: { isActive: boolean }) {
 export function Layout() {
   const { state } = useAuth();
   if (state.status !== "authenticated") return null;
+
   const { user } = state;
 
   return (
@@ -18,22 +19,32 @@ export function Layout() {
       <header className="border-b border-gray-200 bg-white">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3">
           <span className="text-lg font-bold text-blue-600">AssetBox</span>
+
           <nav aria-label="Main" className="flex flex-wrap gap-1">
             {user.role === "ADMIN" ? (
               <>
                 <NavLink to="/dashboard" className={navClass}>
                   Dashboard
                 </NavLink>
+                <NavLink to="/assets" className={navClass}>
+                  Assets
+                </NavLink>
                 <NavLink to="/categories" className={navClass}>
                   Categories
                 </NavLink>
               </>
             ) : (
-              <NavLink to="/my-checkouts" className={navClass}>
-                My checkouts
-              </NavLink>
+              <>
+                <NavLink to="/assets" className={navClass}>
+                  Assets
+                </NavLink>
+                <NavLink to="/my-checkouts" className={navClass}>
+                  My checkouts
+                </NavLink>
+              </>
             )}
           </nav>
+
           <div className="ml-auto flex items-center gap-3">
             <span className="max-w-40 truncate text-sm text-gray-600">{user.name}</span>
             <Link
@@ -45,6 +56,7 @@ export function Layout() {
           </div>
         </div>
       </header>
+
       <main className="mx-auto max-w-6xl px-4 py-6">
         <Outlet />
       </main>

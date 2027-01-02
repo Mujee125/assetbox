@@ -7,6 +7,7 @@ import { Layout } from "./components/Layout";
 import { AssetCreatePage } from "./pages/AssetCreatePage";
 import { AssetDetailPage } from "./pages/AssetDetailPage";
 import { AssetEditPage } from "./pages/AssetEditPage";
+import { AssetListPage } from "./pages/AssetListPage";
 import { ChangePasswordPage } from "./pages/ChangePasswordPage";
 import { CategoriesPage } from "./pages/CategoriesPage";
 import { DashboardPage } from "./pages/DashboardPage";
@@ -42,6 +43,7 @@ export const router = createBrowserRouter([
             children: [{ path: "/my-checkouts", element: <MyCheckoutsPage /> }],
           },
           // Both roles. The server decides what each role may see.
+          { path: "/assets", element: <AssetListPage /> },
           { path: "/assets/:id", element: <AssetDetailPage /> },
           { path: "*", element: <LandingRedirect /> },
         ],

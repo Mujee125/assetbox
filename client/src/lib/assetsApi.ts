@@ -57,3 +57,26 @@ export async function updateAsset(id: number, payload: UpdateAssetPayload): Prom
 export async function removeAsset(id: number): Promise<void> {
   await api.delete(`/assets/${id}`);
 }
+
+// One row of the list. It has no purchase date and no price. Only an admin
+// gets the serial number.
+export type AssetListItem = Omit<AssetDetail, "purchaseDate" | "purchasePrice">;
+
+export type AssetListMeta = { page: number; pageSize: number; total: number };
+
+export type AssetListResult = { items: AssetListItem[]; meta: AssetListMeta };
+
+// Only the keys the server accepts. Empty filters are left out, not sent empty.
+export type AssetListParams = {
+  q?: string;
+  status?: AssetStatus;
+  condition?: AssetCondition;
+  categoryId?: number;
+  page: number;
+  pageSize: number;
+};
+
+export async function listAssets(params: AssetListParams): Promise<AssetListResult> {
+  const response = await api.get<ApiSuccess<AssetListItem[]> & { meta: AssetListMeta }>("/assets", { params });
+  return { items: response.data.data, meta: response.data.meta };
+}
