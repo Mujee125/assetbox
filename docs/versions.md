@@ -12,7 +12,7 @@ New packages need approval first, and are installed with `save-exact` (already s
 |---|---|
 | OS / shell | Windows, Git Bash |
 | Node.js | v24.14.1 (`.nvmrc` = 24) |
-| npm / git | (run `npm -v` and `git --version`, write them here) |
+| npm / git | npm 10.8.2 / git 2.50.1.windows.1 |
 | PostgreSQL (ours) | 19.0, **port 5434**, installed under `D:\PostgreSQL\assetbox` |
 | Databases | `assetbox` (dev), `assetbox_test` (tests) |
 | Do not touch | `HMS-PostgreSQL` service on port 5432 (belongs to another app) |
@@ -63,6 +63,7 @@ Remove the overrides when Prisma 6 ships a fix or when we upgrade Prisma.
 | zod | 4.6.7 |
 | tailwindcss / @tailwindcss/vite | 4.3.5 (no config file, CSS is `@import "tailwindcss";`) |
 | vite | 8.4.5 |
+| vitest | 5.1.2 |
 | @vitejs/plugin-react | 6.3.1 |
 | typescript | 6.0.3 (allowed by typescript-eslint range `<6.1.0`) |
 | eslint / @eslint/js | 10.17.0 / 10.0.1 |
@@ -76,11 +77,16 @@ Remove the overrides when Prisma 6 ships a fix or when we upgrade Prisma.
 - React Router 7 is pinned although 8 exists. Reason: all our samples are for 7.
 - Prisma 6 is pinned although 7 and 8 exist. Reason: no driver adapter needed.
 
-## Not proven yet (check when you reach it)
-1. `prisma migrate dev` with the overrides (Sprint 1 Day 2).
-2. Raw-SQL partial and expression indexes on PostgreSQL 19 (Sprint 1 Day 2).
-3. `@hookform/resolvers` 7 with Zod 4 and `react-hook-form` types (first form, Sprint 1 Day 4). If the import or types fail, paste the error.
-4. Option names in `helmet` 9, `express-rate-limit` 8 and `vitest` 5 may differ from older examples. TypeScript will report any mismatch. Don't copy code from old blog posts without typechecking it.
+## Proven in Sprint 1
+1. `prisma migrate dev` works with the overrides, with no drift (Day 2).
+2. The raw-SQL partial and expression indexes work on PostgreSQL 19 (Day 2, database rule tests).
+3. `@hookform/resolvers` 7 works with Zod 4 and `react-hook-form`: the forms typecheck, build and were used by hand.
+4. The `helmet` 9, `express-rate-limit` 8 and `vitest` 5 options we use typecheck and the tests pass.
+
+## Sprint 1 notes
+- Client `vitest` is for pure-function tests only (no jsdom or Testing Library).
+- `jsonwebtoken`: we keep an explicit `iat`.
+- The server tests passed with the default zone, `TZ=UTC` and `TZ=America/Los_Angeles` (Day 7, Windows).
 
 ## Syntax notes (Zod 4, Express 5, TanStack Query 5)
 | Topic | Use |
